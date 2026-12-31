@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Garimposts",
+  "version": "1.0",
+  "description": "Entrega ao Garimposts, neste computador, a conta do Instagram ou do TikTok aberta neste navegador. Só age quando você clica no botão da página.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6E2kgpQb50t0w+7unnKxX+XfvTLBqM3TiChQEBPz5tcShQmukdCk1cGG6PUzTnPzr21P5xOE76UV9eGEPZRrpaDIyD9KCt1PRjIg5/9rKq2Mm/KJ3Hcwnu/eKtjC9rQU+n4GtXkrUwgLntfh+H/HDaDS8CFSt0Stw8xng4B4RmTCA2FUlBdnN1E/DvzCy4DhS3MP/Rvuy4sXeGuoYfDzIA204WUuYfN6YtF81M/W/DWvBiWeeF6irwTCKR3Xev93wl4DdfHC2fcUh55VHIiywAJCP5jwkvbfNm4SgClf8+Rf0lm6/jcs6QVq09lYJPJXk6x9W+vmjDzkkddME+pHKwIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.tiktok.com/*",
+    "http://127.0.0.1:47615/*"
+  ],
+  "background": {
+    "service_worker": "sessao.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:47615/"
+      ],
+      "js": [
+        "pagina.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "incognito": "not_allowed"
+}

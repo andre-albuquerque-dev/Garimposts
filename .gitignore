@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+# posts lidos: conteúdo de terceiros
+trabalho/
+biblioteca/
+# segredos e ajustes pessoais
+cookies*.txt
+.env*
+*.pem
+*.key
+*.log
+.claude/settings.local.json
+.claude/worktrees/

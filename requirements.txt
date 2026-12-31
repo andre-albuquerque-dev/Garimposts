@@ -1,0 +1,11 @@
+claude-real-video[fast]==2.1.2
+# leitura do texto da tela na interface
+rapidocr==3.10.1
+onnxruntime
+# no Windows, o instalar.ps1 troca o onnxruntime pela versão que usa a placa de vídeo (3 vezes mais rápida)
+# janela de login da interface
+websockets
+# yt-dlp sem versão fixa: sites mudam e versões antigas quebram
+yt-dlp[default,deno]
+# BLAS da CUDA 12 para o Whisper rodar na GPU NVIDIA
+nvidia-cublas-cu12; sys_platform == "win32"

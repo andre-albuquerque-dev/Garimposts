@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="token" content="%TOKEN%">
+<title>Garimposts</title>
+<link rel="icon" href="/icone.svg">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <button class="marca" id="inicio" type="button"><img src="/icone.svg" alt="" width="44" height="44">Garimposts</button>
+    <div class="contas">
+      <button class="ia" id="ia" type="button" hidden></button>
+      <div class="contas" id="contas" role="group" aria-label="Contas"></div>
+    </div>
+  </div>
+  <section class="entrada">
+    <h1 id="chamada">Cole um post. Fique com o que serve.</h1>
+    <form id="form" novalidate>
+      <label for="link">Link do Short, Reel, carrossel ou TikTok</label>
+      <div class="linha">
+        <input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="https://www.instagram.com/p/…">
+        <button class="acao" type="submit">Ler post</button>
+      </div>
+    </form>
+  </section>
+</header>
+<main id="principal">
+  <div id="recado" class="recado" role="alert" hidden></div>
+  <div id="andamento" class="andamento" hidden>
+    <img src="/icone.svg" alt="" width="72" height="72">
+    <div>
+      <p id="agora" role="status"></p>
+      <progress id="parte" max="1" aria-label="Andamento da leitura"></progress>
+      <p class="tempo"><span id="relogio"></span> <button id="cancelar" class="simples" type="button">Cancelar leitura</button></p>
+    </div>
+  </div>
+  <article id="resultado" hidden></article>
+</main>
+<div id="bateia" class="bateia" hidden>
+  <p id="separados" role="status"></p>
+  <div class="botoes">
+    <button id="limpar" class="simples" type="button">Desmarcar tudo</button>
+    <button id="copiar-texto" class="simples" type="button">Copiar só o texto</button>
+    <button id="copiar" class="acao" type="button">Copiar para o Claude</button>
+  </div>
+</div>
+<dialog id="dialogo"></dialog>
+</body>
+</html>

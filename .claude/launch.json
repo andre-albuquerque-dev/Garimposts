@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "garimposts",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-I", "-X", "utf8", "app/servidor.py", "--sem-abrir"],
+      "port": 47615,
+      "url": "http://127.0.0.1:47615"
+    }
+  ]
+}
