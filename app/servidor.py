@@ -222,8 +222,9 @@ class Central:
                 ia.escolher("claude")
 
     def estado(self) -> dict:
+        entrando = self.ia_entrando  # antes da escolha: o login pode terminar entre as duas leituras
         escolhida = ia.escolhida()
-        return {"ia": {"escolhida": escolhida, "nome": ia.NOMES[escolhida], "entrando": self.ia_entrando, "erro": self.erro_ia},
+        return {"ia": {"escolhida": escolhida, "nome": ia.NOMES[escolhida], "entrando": entrando, "erro": self.erro_ia},
                 "tarefa": self.tarefa, "contas": login.situacao(), "entrando": self.entrando,
                 "erro_login": self.erro_login}
 

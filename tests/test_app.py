@@ -518,6 +518,16 @@ class Servidor(Temporaria):
                     time.sleep(0.02)
             self.assertEqual((e["entrando"], e["escolhida"], e["erro"]), (None, escolhida, erro))
 
+    def test_estado_nao_mistura_login_encerrado_com_ia_antiga(self):
+        c = self.s.central
+        c.ia_entrando = "grok"
+
+        def termina_no_meio():
+            c.ia_entrando = None
+            return "claude"
+        self.trocar(ia, "escolhida", termina_no_meio)
+        self.assertEqual(c.estado()["ia"]["entrando"], "grok")
+
     def test_chave_do_gemini_cifrada_e_nunca_devolvida(self):
         chave = "AIza" + "x9" * 18
         self.trocar(ia, "executavel", mock.Mock(side_effect=ia.ErroIA("não instalado")))
